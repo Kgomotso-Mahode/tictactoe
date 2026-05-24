@@ -1,0 +1,187 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px 48px;
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+.app h1 {
+  font-size: 40px;
+  margin: 0;
+  color: var(--text-h);
+}
+
+/* Game Mode Toggle */
+.game-mode-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.game-mode-toggle button {
+  padding: 8px 18px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.game-mode-toggle button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.score span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+.score strong {
+  font-size: 22px;
+  color: var(--text-h);
+}
+
+.reset-scores {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.reset-scores:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* Status Bar */
+.status-bar {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-h);
+  padding: 8px 24px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  transition: all 0.3s;
+}
+
+.status-bar.game-over {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(360px, 90vw);
+  aspect-ratio: 1;
+}
+
+/* Square */
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.15s;
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--text-h);
+}
+
+.square.available:hover {
+  background: var(--code-bg);
+  border-color: var(--accent-border);
+  transform: scale(1.03);
+}
+
+.square.taken {
+  cursor: default;
+}
+
+.square:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.square.x {
+  color: #3b82f6;
+}
+
+.square.o {
+  color: #ef4444;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.controls button {
+  padding: 10px 28px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.controls button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .app { padding: 16px 8px 32px; gap: 12px; }
+  .app h1 { font-size: 28px; }
+  .board { width: 90vw; }
+  .square { font-size: 36px; }
+  .status-bar { font-size: 18px; }
+}
